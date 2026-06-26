@@ -93,6 +93,6 @@ jobs:
         workingDirectory: build
 
       - script: |
-          module-tests.exe
+          oatpp-websocket-tests.exe
         displayName: 'Test'
         workingDirectory: build\test\Debug\
