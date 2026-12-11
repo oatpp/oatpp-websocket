@@ -356,6 +356,9 @@ oatpp::async::CoroutineStarter AsyncWebSocket::handleFrameAsync(const std::share
           if(m_socket->m_lastOpcode < 0) {
             throw std::runtime_error("[oatpp::web::protocol::websocket::AsyncWebSocket::handleFrameAsync(){HandleFrameCoroutine}]: Invalid communication state.");
           }
+          if(m_frameHeader->fin) {
+            m_socket->m_lastOpcode = -1;
+          }
           return m_socket->readPayloadAsync(m_frameHeader, nullptr).next(finish());
           
         case Frame::OPCODE_TEXT:

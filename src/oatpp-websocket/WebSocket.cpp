@@ -208,6 +208,9 @@ void WebSocket::handleFrame(const Frame::Header& frameHeader) {
         throw std::runtime_error("[oatpp::web::protocol::websocket::WebSocket::handleFrame()]: Invalid communication state.");
       }
       readPayload(frameHeader, nullptr);
+      if(frameHeader.fin) {
+        m_lastOpcode = -1;
+      }
       break;
       
     case Frame::OPCODE_TEXT:
